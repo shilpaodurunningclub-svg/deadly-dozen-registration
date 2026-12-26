@@ -6,6 +6,7 @@ const Razorpay = require('razorpay');
 const nodemailer = require('nodemailer');
 const { Pool } = require('pg');
 const categoryChange = require('./category-change');
+const dusk2dawn = require('./dusk2dawn');
 require('dns').setDefaultResultOrder('ipv4first'); // Render has no outbound IPv6 route; avoid ENETUNREACH on SMTP
 
 const app = express();
@@ -50,7 +51,7 @@ app.post('/api/razorpay-webhook', express.raw({ type: 'application/json' }), asy
           );
           console.log(`Webhook: marked ${rows[0].id} as paid (payment ${payment.id}).`);
           await sendConfirmationEmail(mapRegistrationRow(updated[0]));
-        } else if (!rows.length) {
+        } else if (!rows.length && !(await dusk2dawn.markPaid(payment.order_id, payment.id))) {
           console.warn(`Webhook: payment.captured for unknown order_id ${payment.order_id}.`);
         }
       }
@@ -1527,6 +1528,9 @@ categoryChange.register(app, {
   getMailer: () => mailTransporter,
   emailFrom: EMAIL_FROM
 });
+
+// ---------- Dusk to Dawn registration (/dusk2dawn) ----------
+dusk2dawn.register(app, { pool, getMailer: () => mailTransporter, emailFrom: EMAIL_FROM });
 
 ensureSchema()
   .then(() => categoryChange.ensureSchema(pool))

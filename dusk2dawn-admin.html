@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Dusk to Dawn Report</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;margin:0;padding:24px;color:#17233a;background:#f3f5f8}input,select,button{font:inherit;padding:9px 12px;border:1px solid #b9c2cf;border-radius:6px;background:#fff}button{background:#10203a;color:#fff;cursor:pointer}.bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.wrap{overflow:auto;background:#fff;border-radius:8px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #e1e6ed;vertical-align:top;white-space:nowrap}[hidden]{display:none!important}</style></head><body>
+<h1>Dusk to Dawn registrations</h1>
+<form id="login" class="bar"><input id="key" type="password" aria-label="Admin key" placeholder="Admin key" autocomplete="current-password"><button>Open report</button></form><p id="msg" role="alert"></p>
+<div id="main" hidden><p id="stats"></p><div class="bar"><input id="q" placeholder="Search name, email, phone or ID" aria-label="Search" size="32"><select id="st" aria-label="Status"><option value="">All</option><option value="paid">Paid</option><option value="pending">Not paid</option></select><button id="csv" type="button">Download CSV</button></div>
+<div class="wrap"><table><thead><tr><th>ID</th><th>Registered</th><th>Status</th><th>Category</th><th>Runners</th><th>Contact</th><th>Total</th><th>Payment ID</th><th>Certificate</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<script>
+const $=i=>document.getElementById(i);let key='',data=[];
+const get=u=>fetch(u,{headers:{'x-admin-key':key}});
+async function save(u,n){const r=await get(u);if(!r.ok)return $('msg').textContent='Download failed.';const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=n;a.click()}
+function draw(){const q=$('q').value.toLowerCase(),s=$('st').value;$('rows').replaceChildren(...data.filter(r=>(!s||r.status===s)&&(!q||(r.id+JSON.stringify(r.runners)).toLowerCase().includes(q))).map(r=>{
+  const tr=document.createElement('tr');[r.id,new Date(r.created_at).toLocaleString('en-IN'),r.status==='paid'?'Paid':'Not paid',r.category+(r.entry_type==='group'?' group'+(r.team_name?': '+r.team_name:''):''),r.runners.map(x=>x.firstName+' '+x.lastName).join(', '),r.runners[0].phone+' / '+r.runners[0].email,'₹'+r.total_amount.toLocaleString('en-IN'),r.razorpay_payment_id||'',''].forEach(t=>{const d=document.createElement('td');d.textContent=t;tr.append(d)});
+  if(r.cert_name){const b=document.createElement('button');b.textContent='Download';b.onclick=()=>save('api/admin/certificate/'+r.id,r.cert_name);tr.lastChild.append(b)}return tr}))}
+$('login').onsubmit=async e=>{e.preventDefault();key=$('key').value;const r=await get('api/admin/registrations');const j=await r.json();if(!r.ok)return $('msg').textContent=j.error;$('msg').textContent='';data=j;const p=j.filter(x=>x.status==='paid');
+  $('stats').textContent=`${p.length} paid entries, ${p.reduce((n,x)=>n+x.runners.length,0)} runners, ₹${p.reduce((n,x)=>n+x.total_amount,0).toLocaleString('en-IN')} collected. ${j.length-p.length} not paid.`;$('login').hidden=true;$('main').hidden=false;draw()};
+$('q').oninput=$('st').onchange=draw;$('csv').onclick=()=>save('api/admin/export.csv','dusk2dawn-registrations.csv');
+</script></body></html>

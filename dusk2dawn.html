@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dusk to Dawn Ultra Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#10203a;--ink:#17233a;--muted:#59657a;--line:#cfd6e0;--sun:#c2440c;--glow:#ffb35c;--bg:#f3f5f8}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+h1,h2{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.05;margin:0}
+.hero{background:linear-gradient(180deg,#10203a 0%,#33395f 48%,#b9502f 84%,#ffb35c 100%);color:#fff;padding:44px 20px 72px}
+.in{max-width:820px;margin:auto}.hero h1{font-size:clamp(44px,10vw,76px);font-weight:700}
+.hero p{margin:8px 0 0;font-size:18px}
+form,.box{max-width:820px;margin:-36px auto 48px;background:#fff;border-radius:10px;padding:28px 24px;box-shadow:0 2px 14px #10203a22}
+section{padding:0 0 28px}h2{font-size:28px;margin-bottom:12px}
+.cats{display:grid;gap:10px}
+.cat{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer}
+.cat:has(input:checked){border-color:var(--sun);background:#fff6ef}
+.cat strong{font-size:18px}.cat b{font-size:18px;white-space:nowrap}.cat small{grid-column:2/4;color:var(--muted);font-size:14px}
+input[type=radio],input[type=checkbox]{accent-color:var(--sun);width:18px;height:18px;margin:0;flex:none}
+.pick{display:flex;gap:10px;flex-wrap:wrap}.pick label{flex:1 1 220px;display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer}
+.pick label:has(:checked){border-color:var(--sun);background:#fff6ef}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}
+.f label{display:block;font-weight:500;margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:7px;font:inherit;color:inherit;background:#fff}
+:focus-visible{outline:3px solid var(--glow);outline-offset:1px}
+.hint{color:var(--muted);font-size:14px;margin:4px 0 0}
+.runner+.runner{border-top:1px solid var(--line);padding-top:24px}
+.waiver{height:210px;overflow:auto;border:1.5px solid var(--line);border-radius:7px;padding:4px 16px;margin-bottom:12px;font-size:15px}
+.tick{display:flex;gap:10px;align-items:flex-start}.tick input{margin-top:3px}
+.row{display:flex;justify-content:space-between;padding:5px 0}.total{font-size:22px;font-weight:600;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+button{width:100%;min-height:52px;border:0;border-radius:8px;background:var(--sun);color:#fff;font:600 18px Barlow,sans-serif;cursor:pointer;margin-top:14px}
+button:disabled{background:#8b94a3;cursor:default}
+.err{color:#a31515;font-weight:500;margin:12px 0 0}.note{background:#fff3d9;border-radius:7px;padding:12px 14px;margin:0 0 24px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}form,.box{margin-left:10px;margin-right:10px;padding:22px 16px}}
+</style></head><body>
+<header class="hero"><div class="in"><h1>Dusk to Dawn Ultra</h1><p id="tag"></p><p id="when"></p></div></header>
+<form id="form" novalidate>
+  <p class="note" id="closed" hidden>Registration is not open yet. You can look through the form, but you can't submit it.</p>
+  <section><h2>Choose your run</h2><p class="hint" id="gstNote" style="margin:0 0 12px" hidden></p><div class="cats" id="cats"></div></section>
+  <section id="typeBox" hidden><h2>Who is running?</h2><div class="pick" id="types"></div></section>
+  <section id="teamBox" class="f" hidden><label for="teamName">Group name (optional)</label><input id="teamName" maxlength="100"></section>
+  <div id="runners"></div>
+  <section id="certBox" class="f" hidden><h2>Finisher certificate</h2><label for="cert" id="certLabel"></label><input id="cert" type="file" accept=".pdf,.jpg,.jpeg,.png"><p class="hint">PDF, JPG or PNG, up to 3 MB.</p></section>
+  <section><h2>Waiver</h2><div class="waiver" tabindex="0">
+    <p><strong>Risk.</strong> I am taking part by choice. I understand that running at night on a coastal road carries risks, including falls, traffic, poor light, heat, humidity, dehydration and illness, and I accept these risks.</p>
+    <p><strong>Fitness.</strong> I am medically fit and have trained enough for my distance. I have declared any medical condition on this form. I will stop if I feel unwell or if a race official or medic asks me to.</p>
+    <p><strong>Rules.</strong> I will follow the instructions of officials, volunteers and police, keep to the course and respect the cut-off times.</p>
+    <p><strong>Liability.</strong> To the extent the law allows, I release the organisers, volunteers, sponsors and partners from claims for loss or injury arising from my participation, except where caused by their negligence.</p>
+    <p><strong>Medical care.</strong> I agree to receive first aid or emergency treatment during the event if needed.</p>
+    <p><strong>Photos.</strong> I agree that photos and videos taken at the event may be used to promote it.</p>
+    <p><strong>My details.</strong> The information on this form will be used to run the event and contact me about it.</p>
+    <p><strong>Under 18 and groups.</strong> If I am registering anyone else, I have their permission. For a runner under 18, I am their parent or guardian, or have that person's consent, and accept this waiver for them.</p>
+  </div><label class="tick"><input type="checkbox" id="waiver"><span>I have read and accept the waiver.</span></label></section>
+  <section style="padding:0"><h2>Your total</h2><div id="sum"></div><p class="err" id="err" role="alert"></p><button id="go">Continue to payment</button><p class="hint" id="help"></p></section>
+</form>
+<div class="box" id="done" hidden tabindex="-1"><h2>You're registered</h2><p>Your registration ID is <strong id="rid"></strong>. Please save it.</p><p>We'll email a confirmation to <span id="remail"></span>. If it hasn't arrived, check your spam folder.</p></div>
+<script>
+const $=id=>document.getElementById(id), inr=n=>'₹'+n.toLocaleString('en-IN');
+let ev, cat, type='solo', saved=null;
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const STATES='Andaman and Nicobar Islands,Andhra Pradesh,Arunachal Pradesh,Assam,Bihar,Chandigarh,Chhattisgarh,Dadra and Nagar Haveli and Daman and Diu,Delhi,Goa,Gujarat,Haryana,Himachal Pradesh,Jammu and Kashmir,Jharkhand,Karnataka,Kerala,Ladakh,Lakshadweep,Madhya Pradesh,Maharashtra,Manipur,Meghalaya,Mizoram,Nagaland,Odisha,Puducherry,Punjab,Rajasthan,Sikkim,Tamil Nadu,Telangana,Tripura,Uttar Pradesh,Uttarakhand,West Bengal,Outside India'.split(',');
+function field(i,k,label,o={}){
+  const id=`r${i}_${k}`; let c;
+  if(o.opts){c=el('select',{id});c.append(new Option('Select',''),...o.opts.map(x=>new Option(x,x)))}
+  else c=el(o.area?'textarea':'input',{id,...(o.area?{}:{type:o.type||'text'}),maxLength:300});
+  if(o.auto)c.autocomplete=o.auto; if(o.value)c.value=o.value; c.dataset.k=k; if(!o.optional)c.required=true;
+  return el('div',{className:'f'+(o.full?' full':''),id:id+'_w'},el('label',{htmlFor:id,textContent:label+(o.optional?' (optional)':'')}),c);
+}
+function runner(i,n){
+  const a=i===0?x=>x:()=>'off', g=el('div',{className:'grid'});
+  g.append(field(i,'firstName','First name',{auto:a('given-name')}),field(i,'lastName','Last name',{auto:a('family-name')}),
+    field(i,'email','Email',{type:'email',auto:a('email')}),field(i,'phone','Phone number',{type:'tel',auto:a('tel')}),
+    field(i,'gender','Gender',{opts:['Male','Female','Other']}),field(i,'dob','Date of birth',{type:'date'}),
+    field(i,'tshirt','T-shirt size',{opts:ev.tshirtSizes}),field(i,'bloodGroup','Blood group',{opts:['A+','A-','B+','B-','AB+','AB-','O+','O-','Not sure']}));
+  if(i===0)g.append(field(i,'address','Address',{full:1,auto:'street-address'}),field(i,'city','City',{auto:'address-level2'}),field(i,'state','State',{opts:STATES}),
+    field(i,'pincode','Pincode',{auto:'postal-code'}),field(i,'country','Country',{value:'India'}),field(i,'nationality','Nationality',{value:'Indian',full:1}));
+  g.append(field(i,'emName','Emergency contact name'),field(i,'emPhone','Emergency contact number',{type:'tel'}),
+    field(i,'club','Running club',{optional:1}),field(i,'instagram','Instagram handle',{optional:1}),
+    field(i,'medical','Any medical condition we should know about?',{opts:['No','Yes'],full:1}));
+  const d=field(i,'medicalDetails','Please describe it',{area:1,full:1}); d.hidden=true; g.append(d);
+  g.querySelector(`#r${i}_medical`).onchange=e=>d.hidden=e.target.value!=='Yes';
+  return el('section',{className:'runner'},el('h2',{textContent:n>1?`Runner ${i+1}`+(i?'':' (main contact)'):'Your details'}),g);
+}
+function drawRunners(){
+  const n=type==='group'?ev.groupSize:1, box=$('runners');
+  while(box.children.length>n)box.lastChild.remove();
+  if(!box.children.length)box.append(runner(0,n));
+  box.firstChild.querySelector('h2').textContent=n>1?'Runner 1 (main contact)':'Your details';
+  while(box.children.length<n)box.append(runner(box.children.length,n));
+}
+function money(){const b=type==='group'?cat.groupFee:cat.fee,g=Math.round(b*ev.gstPercent/100);return{b,g,t:b+g}}
+function refresh(){
+  $('typeBox').hidden=!(cat&&cat.groupFee); if(cat&&!cat.groupFee)type='solo';
+  $('types').replaceChildren();
+  if(cat&&cat.groupFee)[['solo','One runner',cat.fee],['group',`Group of ${ev.groupSize}`,cat.groupFee]].forEach(([v,l,f])=>{
+    const r=el('input',{type:'radio',name:'type',value:v,checked:type===v}); r.onchange=()=>{type=v;refresh();$('types').querySelector(':checked').focus()};
+    $('types').append(el('label',{},r,`${l}, ${inr(f)}`))});
+  $('teamBox').hidden=type!=='group'; $('certBox').hidden=!(cat&&cat.certificate); $('certLabel').textContent=cat&&cat.certificate||'';
+  drawRunners(); $('sum').replaceChildren();
+  const row=(a,b,c='')=>$('sum').append(el('div',{className:'row '+c},el('span',{textContent:a}),el('span',{textContent:b})));
+  if(!cat)return $('sum').append(el('p',{className:'hint',textContent:'Choose a run to see the fee.'}));
+  const m=money(); row(cat.name+(type==='group'?`, group of ${ev.groupSize}`:''),inr(m.b)); if(m.g)row(`GST (${ev.gstPercent}%)`,inr(m.g)); row('Total',inr(m.t),'total');
+}
+function fail(msg,node){$('err').textContent=msg;if(node){node.focus();node.scrollIntoView({block:'center'})}}
+const read=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+async function api(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');return j}
+const loadRzp=()=>window.Razorpay?Promise.resolve():new Promise((ok,no)=>{const s=el('script',{src:'https://checkout.razorpay.com/v1/checkout.js'});s.onload=ok;s.onerror=()=>no(new Error("The payment window didn't load. Check your connection and try again."));document.head.append(s)});
+function finish(id,email){$('form').hidden=true;$('rid').textContent=id;$('remail').textContent=email;$('done').hidden=false;$('done').focus();scrollTo(0,0)}
+$('form').onsubmit=async e=>{
+  e.preventDefault(); $('err').textContent='';
+  if(!ev.open)return;
+  if(!cat)return fail('Please choose a run.',document.querySelector('[name=cat]'));
+  for(const c of $('runners').querySelectorAll('[data-k]')){
+    if(c.closest('.f').hidden)continue;
+    if(c.required&&!c.value.trim())return fail(`Please fill in "${c.labels[0].textContent}".`,c);
+    if(!c.checkValidity())return fail(`Please check "${c.labels[0].textContent}".`,c);
+  }
+  const f=$('cert').files[0];
+  if(cat.certificate&&!f)return fail('Please upload your finisher certificate.',$('cert'));
+  if(cat.certificate&&f.size>3*1024*1024)return fail('The certificate must be smaller than 3 MB.',$('cert'));
+  if(!$('waiver').checked)return fail('Please accept the waiver.',$('waiver'));
+  const btn=$('go'); btn.disabled=true; btn.textContent='Please wait…'; const reset=()=>{btn.disabled=false;btn.textContent='Continue to payment'};
+  try{
+    const runners=[...$('runners').children].map(s=>Object.fromEntries([...s.querySelectorAll('[data-k]')].filter(c=>!c.closest('.f').hidden).map(c=>[c.dataset.k,c.value.trim()])));
+    const body={category:cat.id,entryType:type,teamName:$('teamName').value,runners,waiver:true};
+    const key=JSON.stringify(body)+(cat.certificate?f.name+f.size+f.lastModified:'');
+    if(cat.certificate)body.certificate={name:f.name,data:await read(f)};
+    if(!saved||saved.key!==key)saved={key,id:(await api('api/register',body)).id}; // retrying a payment reuses the same entry
+    const id=saved.id, lead=runners[0], o=await api('api/order',{id});
+    if(o.paid)return finish(id,lead.email);
+    await loadRzp();
+    const rz=new Razorpay({key:o.keyId,order_id:o.orderId,amount:o.amount,currency:'INR',name:ev.name,description:cat.name,prefill:{name:lead.firstName+' '+lead.lastName,email:lead.email,contact:lead.phone},theme:{color:'#c2440c'},
+      handler:async p=>{try{await api('api/verify',p);finish(id,lead.email)}catch(x){reset();fail(`We received your payment but couldn't confirm it here. Please don't pay again. Call ${ev.contactPhone} and quote ${id}.`)}},
+      modal:{ondismiss:()=>{reset();fail("Payment wasn't completed. You can try again.")}}});
+    rz.open();
+  }catch(x){reset();fail(x.message)}
+};
+fetch('api/event').then(r=>r.json()).then(d=>{
+  ev=d; $('tag').textContent=d.tagline;
+  $('when').textContent=(d.date?new Date(d.date+'T00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'Date to be announced')+' · '+d.venue;
+  $('closed').hidden=d.open; $('go').disabled=!d.open; if(!d.open)$('go').textContent='Registration opens soon';
+  $('help').textContent=`Every entry includes: ${d.kit.join(', ').toLowerCase()}. Questions? Call ${d.contactPhone}.`;
+  if(d.gstPercent){$('gstNote').textContent=`${d.gstPercent}% GST is added to the fees below.`;$('gstNote').hidden=false}
+  d.categories.forEach(c=>{const r=el('input',{type:'radio',name:'cat',value:c.id});r.onchange=()=>{cat=c;refresh()};
+    $('cats').append(el('label',{className:'cat'},r,el('strong',{textContent:c.name}),el('b',{textContent:inr(c.fee)}),
+      el('small',{textContent:`Report ${c.report}. Runs ${c.start} to ${c.end}. ${c.note}. Age ${c.minAge}+.`+(c.groupFee?` Group of ${d.groupSize}: ${inr(c.groupFee)}.`:'')})))});
+  refresh();
+}).catch(()=>fail("The form didn't load. Please refresh the page."));
+</script></body></html>
